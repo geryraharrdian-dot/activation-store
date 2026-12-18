@@ -90,7 +90,7 @@ main:focus { outline:none; }
 .nav a { text-decoration:none; font-weight:700; padding:10px 14px; border-radius:999px; white-space:nowrap; }
 .nav a:hover { background:color-mix(in srgb, var(--primary) 8%, transparent); }
 .nav a[aria-current="page"] { background:var(--active-bg); color:var(--active-ink); }
-@media (max-width:1260px) { .nav { order:3; width:100%; margin-left:0; } }
+@media (max-width:1440px) { .nav { order:3; width:100%; margin-left:0; } }
 
 /* buttons */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 24px; border-radius:999px; border:2px solid var(--btn-bg); background:var(--btn-bg); color:var(--btn-ink); font:700 1rem var(--body); text-decoration:none; cursor:pointer; }
@@ -414,7 +414,7 @@ details.faq div { padding-bottom:16px; }
 .flow-sub { margin-top:clamp(40px,6vw,64px); }
 .flow-sub h2 { font-size:clamp(1.5rem,3vw,2rem); margin-bottom:20px; }
 @media (max-width:900px) { .fb { grid-template-columns:minmax(0,1fr); } .fb-ed { border-right:0; border-bottom:1px solid var(--edge); } }
-@media (max-width:1260px) { .nav { flex-wrap:wrap; overflow:visible; } .nav a { padding:8px 12px; } }
+@media (max-width:1440px) { .nav { flex-wrap:wrap; overflow:visible; } .nav a { padding:8px 12px; } }
 /* Help Center links: Multi-channel integration */
 .hc { margin-top:clamp(40px,6vw,64px); }
 .hc-head { display:flex; justify-content:space-between; align-items:end; gap:12px 24px; flex-wrap:wrap; margin-bottom:20px; }
@@ -520,7 +520,7 @@ mark, .hc-mark { background:color-mix(in srgb, var(--warning) 38%, transparent);
 .ct-intro { background:var(--tint); border-radius:14px; padding:14px 18px; margin-bottom:28px; font-size:.95rem; }
 .ct-intro p { margin:0; max-width:none; }
 /* Header uses a wider track than the page so seven menu items fit on one row */
-.site-head .wrap { max-width:1300px; }
+.site-head .wrap { max-width:1460px; }
 /* Light/dark toggle */
 .theme-btn { flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--field-edge); background:var(--surface); color:var(--ink); display:grid; place-items:center; cursor:pointer; }
 .theme-btn:hover { background:var(--tint); color:var(--primary); }
@@ -530,7 +530,7 @@ mark, .hc-mark { background:color-mix(in srgb, var(--warning) 38%, transparent);
 :root[data-theme="dark"] .theme-btn .moon { display:block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display:none; } :root:not([data-theme="light"]) .theme-btn .moon { display:block; } }
 body, .site-head, .card, .box, .fb, .ct, .hc-group, .tpl { transition:background-color .2s, color .2s, border-color .2s; }
-@media (max-width:1260px) { .theme-btn { margin-left:auto; } }
+@media (max-width:1440px) { .theme-btn { margin-left:auto; } }
 /* Coex tips before onboarding */
 .cx-tips { margin-top:32px; }
 .cx-tips h2 { display:flex; align-items:center; gap:8px; }
@@ -623,8 +623,8 @@ body, .site-head, .card, .box, .fb, .ct, .hc-group, .tpl { transition:background
 .gs-hint kbd { font:700 .72rem var(--body); padding:1px 5px; border-radius:5px; border:1px solid var(--edge); background:var(--bg); }
 .gs-flash { animation:cxflash 1.6s ease; border-radius:12px; }
 .gs-btn { padding:0; width:44px; justify-content:center; } .gs-btn .gs-lbl { display:none; }
-@media (min-width:1261px) { .nav a { padding:10px 11px; } .head-in { column-gap:14px; } }
-@media (max-width:1260px) { .gs-btn { margin-left:auto; } .theme-btn { margin-left:0; } .head-in { column-gap:8px; } .brand { font-size:1.35rem; } }
+@media (min-width:1441px) { .nav a { padding:10px 11px; } .head-in { column-gap:14px; } }
+@media (max-width:1440px) { .gs-btn { margin-left:auto; } .theme-btn { margin-left:0; } .head-in { column-gap:8px; } .brand { font-size:1.35rem; } }
 /* Web Chat page: live inline chat panel + how-to */
 /* One chat at a time: the floating bubble hides on the Web Chat page, where the inline panel is shown. */
 body[data-route="webchat"] #qontak-webchat-widget, body[data-route="proposal"] #qontak-webchat-widget { display:none !important; }
@@ -721,6 +721,69 @@ svg.dim .im-term:not(.on), svg.dim .im-node:not(.on) { opacity:.32; }
 .im-pill.inf { border-style:dashed; opacity:.85; }
 .im-rowhead { padding:0 16px; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:none; border:0; }
 @media (max-width:760px) { .im-row { grid-template-columns:28px minmax(0,1fr); } .im-row > :nth-child(n+3) { grid-column:2; } .im-rowhead { display:none; } }
+/* Template Document: 7-step guide to auto-generated documents in Qontak CRM */
+.td-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(24px,4vw,40px); align-items:end; background:var(--deep); color:#FFFFFF; border-radius:6px 40px 6px 40px; padding:clamp(22px,4vw,40px) clamp(22px,4vw,40px) 0; overflow:hidden; }
+.td-hero h1 { font-size:clamp(2rem,4.6vw,3.2rem); color:#FFFFFF; }
+.td-hero p { color:#C7D3F8; margin:14px 0 18px; }
+.td-flow { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.td-flow span { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:99px; padding:5px 12px; font-size:.86rem; }
+.td-flow b { color:var(--primary-300); }
+.td-hero .btn { --btn-bg:#FFFFFF; --btn-ink:var(--primary-700); }
+.td-bar { height:8px; background:rgba(255,255,255,.18); border-radius:9px; overflow:hidden; margin:18px 0 6px; }
+.td-bar i { display:block; height:100%; width:0; background:var(--primary-300); transition:width .3s; }
+.td-prog { font-size:.88rem; color:#C7D3F8; margin-bottom:clamp(22px,4vw,40px); }
+.td-shot { border-radius:12px 12px 0 0; overflow:hidden; border:1px solid rgba(255,255,255,.15); border-bottom:0; box-shadow:0 -10px 40px rgba(0,0,0,.3); }
+.td-shot img { display:block; width:100%; height:auto; }
+.td-steps { display:flex; gap:6px; overflow-x:auto; padding:14px 2px; margin:18px 0 6px; border-bottom:1px solid var(--line); }
+.td-steps button { flex:none; display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 14px 6px 6px; border-radius:99px; border:1px solid var(--field-edge); background:var(--surface); color:var(--ink); font:600 .88rem var(--body); cursor:pointer; }
+.td-steps .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--tint); color:var(--primary); font-weight:800; }
+.td-steps button[aria-current="step"] { background:var(--primary); border-color:var(--primary); color:var(--btn-ink); }
+.td-steps button[aria-current="step"] .n { background:var(--surface); color:var(--primary); }
+.td-steps button.done .n { background:var(--ok); color:#FFFFFF; }
+.td-panel { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr); gap:clamp(24px,4vw,40px); padding-top:24px; }
+.td-kick { color:var(--primary); font-weight:700; font-size:.9rem; }
+.td-panel h2 { font-size:clamp(1.6rem,3.2vw,2.3rem); margin:6px 0 12px; }
+.td-panel ol, .td-panel ul { padding-left:22px; margin:10px 0; }
+.td-panel li { margin:6px 0; }
+.td-panel p { max-width:none; }
+.td-panel code, .td-code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88em; overflow-wrap:anywhere; }
+.td-tip { background:var(--tint); border-left:4px solid var(--primary); border-radius:8px; padding:12px 14px; margin:16px 0; font-size:.95rem; }
+.td-tip b { color:var(--primary); }
+.td-figs { display:grid; gap:16px; align-content:start; }
+.td-figs figure { margin:0; border:1px solid var(--edge); border-radius:12px; overflow:hidden; background:var(--surface); }
+.td-figs button { border:0; padding:0; background:#FFFFFF; display:block; width:100%; cursor:zoom-in; }
+.td-figs img { display:block; width:100%; height:auto; }
+.td-figs figcaption { padding:10px 14px; font-size:.88rem; color:var(--muted); }
+.td-done { display:flex; align-items:center; gap:10px; margin:22px 0 8px; font-weight:600; cursor:pointer; }
+.td-done input { width:22px; height:22px; accent-color:var(--ok); }
+.td-nav2 { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.td-tabs { display:flex; gap:6px; margin:14px 0 6px; flex-wrap:wrap; }
+.td-mini { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0; }
+.td-mini td, .td-mini th { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+.td-mini th { background:var(--tint); }
+.td-mini code { color:var(--primary); }
+.td-builder { background:var(--tint); border-radius:12px; padding:16px; margin:16px 0; }
+.td-builder h3 { font:700 1.05rem var(--body); margin-bottom:10px; }
+.td-brow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.td-builder label { font-size:.82rem; color:var(--muted); display:grid; gap:4px; font-weight:600; }
+.td-builder label { min-width:0; }
+.td-builder select, .td-builder input { width:100%; min-width:0; font:1rem var(--body); min-height:44px; padding:8px 10px; border-radius:8px; border:1px solid var(--field-edge); background:var(--surface); color:var(--ink); }
+.td-out { display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+.td-out .td-code { flex:1 1 220px; background:var(--surface); border:1px dashed var(--primary); border-radius:8px; padding:10px 12px; font-size:.95rem; }
+.td-vid { margin-top:clamp(36px,5vw,56px); background:var(--surface); border:1px solid var(--edge); border-radius:16px; padding:clamp(18px,3vw,28px); }
+.td-vid h2 { font-size:clamp(1.4rem,2.8vw,1.9rem); margin-bottom:6px; }
+.td-vid p { color:var(--muted); margin:0 0 16px; max-width:70ch; }
+.td-vgrid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:20px; align-items:start; }
+.td-vgrid video { width:100%; border-radius:12px; background:#000; display:block; }
+.td-chap { display:grid; gap:6px; }
+.td-chap button { display:flex; gap:12px; align-items:center; text-align:left; min-height:44px; padding:8px 12px; border-radius:10px; border:1px solid var(--edge); background:var(--surface); color:var(--ink); font:inherit; font-size:.92rem; cursor:pointer; }
+.td-chap button b { font-family:ui-monospace,Menlo,Consolas,monospace; color:var(--primary); font-size:.85rem; flex:none; }
+.td-chap button.on { border-color:var(--primary); box-shadow:inset 4px 0 0 var(--primary); }
+.td-lb { border:0; padding:0; background:transparent; max-width:96vw; max-height:94vh; }
+.td-lb::backdrop { background:rgba(0,0,0,.65); }
+.td-lb img { max-height:90vh; border-radius:10px; display:block; }
+.td-lb button { position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:0; background:#FFFFFF; color:#000; font-size:22px; cursor:pointer; }
+@media (max-width:860px) { .td-hero, .td-panel, .td-vgrid { grid-template-columns:minmax(0,1fr); } .td-brow { grid-template-columns:minmax(0,1fr); } }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -770,6 +833,8 @@ src="https://www.facebook.com/tr?id=1613088140082522&ev=PageView&noscript=1"
       <a href="#/coex" data-nav="coex">Case WA Coex<span class="new">Baru</span></a>
       <a href="#/tutorial" data-nav="tutorial">Tutorial</a>
       <a href="#/flow" data-nav="flow">WA API Flow</a>
+      <a href="#/map" data-nav="map">Map Integration</a>
+      <a href="#/template-document" data-nav="template-document">Template Document</a>
       <a href="#/contact" data-nav="contact">Contact</a>
     </nav>
     <button type="button" class="gs-btn" id="gs-btn" aria-label="Cari di seluruh website" title="Cari (Ctrl+K atau /)" aria-haspopup="dialog">
@@ -806,6 +871,8 @@ src="https://www.facebook.com/tr?id=1613088140082522&ev=PageView&noscript=1"
         <li><a href="#/tutorial">Tutorial</a></li>
         <li><a href="#/flow">WA API Flow Setting</a></li>
         <li><a href="#/webchat">Web Chat</a></li>
+        <li><a href="#/map">Map Integration</a></li>
+        <li><a href="#/template-document">Template Document</a></li>
         <li><a href="#/contact">Contact</a></li>
       </ul>
     </div>
@@ -2297,7 +2364,7 @@ function contactView() {
   return `<section class="section"><div class="wrap">
     <div class="section-head"><div><h1>Contact</h1>
       <p class="muted" style="margin:8px 0 0">Mulai percakapan ke akun demo Activation Qontak lewat beberapa channel, lalu lihat pesannya masuk di Omnichannel Qontak.</p></div></div>
-    <div class="ct-intro"><p>⚠️Semua akun di bawah adalah akun demo untuk simulasi testing chat.</p></div>
+    <div class="ct-intro"><p>Semua akun di bawah adalah akun demo untuk simulasi. Jangan kirim data pribadi atau data Client sungguhan.</p></div>
     <div class="ct-groups">${CT_GROUPS.map(g => `<section aria-label="${esc(g.name)}"><h2>${esc(g.name)}</h2><div class="ct-grid">${g.items.map(c => `
       <article class="ct">
         <div class="ct-top">${ctIcon(c.icon, c.tone)}<div><small>${esc(c.kind)}</small><h3>${esc(c.title)}</h3></div></div>
@@ -2490,6 +2557,8 @@ function gsBuild() {
   add('Halaman', 'WA API Flow Setting', 'Susun WhatsApp Flow, pratinjau, salin Flow JSON, contoh Flow per industri.', '#/flow');
   add('Halaman', 'Web Chat', 'Cara memakai Qontak Web Chat: panel chat langsung, bubble, link chat, form isian, OTP, kode embed, data-code, domain, pasang di website Client.', '#/webchat');
   add('Halaman', 'Map Integration', 'Peta integrasi: Channel Integration, WA API Migrate, WA Call, FBBM WA Flow, FBBM WA Catalog, Broadcast API, Knowledge Base, Bot AI, Bot API, Workflow, Appointment, WhatsApp auto-message, Data Management, Call Center, Commerce. Officeless, Insight, Jurnal, Google Sheet, Google Calendar, B3, Desty Store, webhook.', '#/map');
+  add('Halaman', 'Template Document', 'Panduan membuat dokumen otomatis di Qontak CRM: template docx xlsx, shortcode, formula Excel, upload template, create document dari menu Document atau Deals, save, download, regenerate from template, Sales Quotation, invoice.', '#/template-document');
+  TD_STEPS.forEach((st, i) => add('Template Document', 'Langkah ' + (i + 1) + ': ' + st.t, gsPlain(st.body), '#/template-document', { after:() => tdGo(i) }));
   add('Halaman', 'Contact', 'Mulai percakapan ke akun demo lewat WhatsApp, Instagram, Facebook Messenger, Telegram, LINE, email, Google My Business, mobile app, Shopee, Lazada, Tokopedia, TikTok Shop.', '#/contact');
   if (window.COEX && COEX.cases) {
     COEX.cases.forEach(c => add('Error WA Coex', gsPlain(c.tag + ': ' + c.title), gsPlain([c.err, c.code, c.cause, ...(c.acts || [])].join(' ')), '#/coex/errors', { run:() => COEX.gotoCase(c.id) }));
@@ -2526,7 +2595,7 @@ function gsSearch(q) {
   list.sort((a, b) => b.score - a.score);
   return { terms, list };
 }
-const GS_ORDER = ['Halaman', 'Error WA Coex', 'Syarat WA Coex', 'Panduan Coex', 'Help Center', 'Contoh WA Flow', 'Contact', 'Video tutorial'];
+const GS_ORDER = ['Halaman', 'Error WA Coex', 'Syarat WA Coex', 'Panduan Coex', 'Template Document', 'Help Center', 'Contoh WA Flow', 'Contact', 'Video tutorial'];
 function gsRender(q) {
   const box = $('#gs-body'); gsIdx = -1;
   if (!q.trim()) { box.innerHTML = '<p>Ketik kata yang dicari. Hasil mencakup halaman, error WA Coex, panduan Coex, 23 artikel Help Center, contoh WA Flow, dan Contact.</p>'; return; }
@@ -2755,7 +2824,7 @@ function imView() {
   const pill = (k, lbl, color, inf) => `<span class="im-pill${inf ? ' inf' : ''}" style="color:${color}" title="${inf ? 'Perlu dicek per project' : ''}">${esc(lbl)}${inf ? ' ?' : ''}</span>`;
   return `<section class="section"><div class="wrap">
     <div class="section-head"><div><h1>Map Integration</h1>
-      <p class="muted" style="margin:8px 0 0">List integrasi yang biasa di-setup tim Activation</p></div></div>
+      <p class="muted" style="margin:8px 0 0">Peta ${IM_ITEMS.length} integrasi yang biasa di-setup tim Activation: sistem di luar Qontak di kiri, titik integrasi di tengah, modul Qontak di kanan.</p></div></div>
     <div class="im-card">
       <div class="im-bar"><span class="im-lbl">Warna kabel = pihak</span>
         ${[['--im-meta','Meta'],['--im-chan','Channel lain'],['--im-google','Google'],['--im-mekari','Ekosistem Mekari'],['--im-client','Sistem Client'],['--im-b3','B3'],['--im-desty','Desty']].map(([c, l]) => `<span class="im-cable" style="color:var(${c})"><i></i><span>${l}</span></span>`).join('')}
@@ -2787,7 +2856,7 @@ function imMount() {
   pKeys.forEach((k, i) => { pY[k] = TOP + pGap * i + pGap / 2; });
   mKeys.forEach((k, i) => { mY[k] = TOP + mGap * i + mGap / 2; });
   el('text', { x:LX, y:30, class:'im-colh' }, svg, 'Sistem di luar Qontak');
-  el('text', { x:CX0 - 6, y:30, class:'im-colh' }, svg, 'Poin Integrasi');
+  el('text', { x:CX0 - 6, y:30, class:'im-colh' }, svg, 'Titik integrasi');
   el('text', { x:RX, y:30, class:'im-colh' }, svg, 'Modul Qontak');
   el('line', { x1:LX, x2:W - 20, y1:42, y2:42, style:'stroke:var(--line)', 'stroke-width':1 }, svg);
   const gEdges = el('g', {}, svg), edges = [], terms = [], leftNodes = {}, rightNodes = {};
@@ -2833,8 +2902,168 @@ function imMount() {
   sync();
 }
 
+/* ---------- Template Document: auto-generated documents in Qontak CRM ----------
+   Ported from the "Panduan Document Qontak CRM" artifact. Screenshots and video live next to this page in template-document/. */
+const TD_DIR = 'template-document/';
+const TD_STEPS = [
+{ t:'Buat template dokumen', k:'Siapkan template', body:`
+<p>Buat file <b>.docx</b> (Word) atau <b>.xlsx</b> (Excel) yang bentuknya sudah sesuai dokumen akhir yang ingin dihasilkan. Contoh: Sales Quotation yang memuat nama company, deal, dan daftar produk.</p>
+<ol><li>Tentukan dulu tujuan dokumennya (Quotation, Invoice, Surat Penawaran, dll).</li>
+<li>Susun layout-nya: logo, judul, data klien, data deal, tabel produk, total.</li>
+<li>Kosongkan bagian yang nantinya diisi otomatis dari CRM. Bagian ini akan diisi shortcode di langkah 2.</li></ol>
+<div class="td-tip"><b>Tips:</b> mulai dari dokumen yang sudah biasa dipakai tim sales, lalu ganti data manualnya dengan shortcode. Jadi tampilannya tetap familiar.</div>`,
+  f:[['1-template.jpg','Contoh template Quotation di Excel: kolom kuning nanti diisi data dari CRM.']] },
+{ t:'Pasang shortcode di template', k:'Siapkan template', body:`
+<p><b>Shortcode</b> adalah penanda <code>{{...}}</code> yang nanti diganti dengan isi field di dashboard Qontak. Daftar lengkapnya ada di menu <b>Document › Shortcode</b>.</p>
+<p>Formatnya: <code>{{objek_urutan_field}}</code></p>
+<table class="td-mini"><tr><th>Bagian</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td>objek</td><td>Modul di CRM</td><td><code>companies</code>, <code>deals</code>, <code>products</code>, <code>contacts</code></td></tr>
+<tr><td>urutan</td><td>Data ke-berapa (sesuai urutan di "Set Data Order")</td><td><code>1</code>, <code>2</code>, <code>3</code></td></tr>
+<tr><td>field</td><td>ID field di Qontak</td><td><code>name</code>, <code>unit_price</code>, <code>quantity</code></td></tr></table>
+<div class="td-builder"><h3>Coba buat shortcode</h3>
+<div class="td-brow"><label>Objek<select id="td-bo"></select></label><label>Urutan data<input id="td-bn" type="number" min="1" value="1"></label><label>Field<select id="td-bf"></select></label></div>
+<div class="td-out"><span class="td-code" id="td-bout"></span><button type="button" class="btn small" id="td-bcopy">Salin</button></div></div>
+<div class="td-tip"><b>Produk lebih dari satu?</b> Pakai <code>products_1_…</code> di baris pertama tabel, <code>products_2_…</code> di baris kedua, dan seterusnya. Field custom juga ada di daftar Shortcode (kolom Custom bertanda ✓).</div>`,
+  f:[['2-shortcode.jpg','Kiri: daftar shortcode di Qontak. Kanan: shortcode {{deals_1_name}} ditempel di sel Deal pada template.']] },
+{ t:'Tambahkan formula (khusus .xlsx)', k:'Siapkan template', body:`
+<p>Kalau template berformat <b>.xlsx</b>, kamu bisa memakai rumus Excel biasa. Rumus ini tetap jalan setelah shortcode diganti dengan data CRM.</p>
+<table class="td-mini"><tr><th>Kolom</th><th>Isi sel</th></tr>
+<tr><td>Satuan</td><td><code>{{products_1_unit_price}}</code></td></tr>
+<tr><td>Qty</td><td><code>{{products_1_quantity}}</code></td></tr>
+<tr><td>Total</td><td><code>=E22*G22</code> (Qty × Harga Satuan)</td></tr>
+<tr><td>Grand total</td><td><code>=SUM(I22:I31)</code></td></tr></table>
+<div class="td-tip"><b>Perhatikan:</b> pastikan sel yang dipakai rumus berformat angka (Number), supaya hasil perkaliannya tidak error.</div>`,
+  f:[['7-result.jpg','Hasil akhir: Qty 2 × Harga Satuan 8.100.000 langsung dihitung menjadi Total 16.200.000.']] },
+{ t:'Simpan template', k:'Siapkan template', body:`
+<p>Setelah semua shortcode dan formula terpasang, simpan file dengan format yang didukung Qontak:</p>
+<ul><li><b>.docx</b> untuk dokumen teks seperti surat atau penawaran.</li><li><b>.xlsx</b> untuk dokumen tabel atau berhitung seperti quotation dan invoice.</li></ul>
+<div class="td-tip"><b>Cek sebelum upload:</b> tiap shortcode harus utuh dengan dua kurung kurawal di depan dan belakang, tanpa spasi, dan ejaannya sama persis dengan daftar Shortcode.</div>`,
+  f:[['1-template.jpg','Template siap disimpan, semua bagian dinamis sudah berisi shortcode.']] },
+{ t:'Upload template ke Qontak', k:'Upload', body:`
+<ol><li>Buka menu <b>Document › Templates</b> (<a href="https://crm.qontak.com/v3/crm/documents/templates/" target="_blank" rel="noopener">crm.qontak.com/v3/crm/documents/templates</a>).</li>
+<li>Klik <b>Upload template</b>.</li><li>Isi <b>Template name</b>, misalnya "Quotation 2026".</li>
+<li>Klik <b>Choose file</b>, pilih file .docx / .xlsx, lalu klik <b>Upload</b>.</li>
+<li>Muncul notifikasi "Template was successfully uploaded". Buka <b>Actions › Preview</b> untuk cek.</li></ol>
+<div class="td-tip"><b>Cek di Preview:</b> panel "Variables in template" menampilkan semua shortcode. Pastikan statusnya <b style="color:var(--ok-ink)">Recognised</b>. Kalau tidak dikenali, perbaiki ejaannya di file lalu upload ulang.</div>`,
+  f:[['5-upload.jpg','Form Upload template: isi nama dan pilih file.'],['5-list.jpg','Template masuk ke Template list. Buka Actions › Preview.'],['5-preview.jpg','Preview: semua shortcode berstatus Recognised.']] },
+{ t:'Create document', k:'Create document', body:`<p>Ada dua cara membuat dokumen. Pilih yang paling cocok dengan alur kerjamu:</p><div class="td-tabs" role="tablist" id="td-tabs"></div><div id="td-tabbody"></div>`, f:[] },
+{ t:'Save dokumen', k:'Save', body:`
+<ol><li>Setelah klik <b>Create / Update</b>, dokumen tersimpan di <b>Document › Document list</b>.</li>
+<li>Buka dokumen untuk melihat hasilnya. Nilai dari CRM ditandai (highlight) supaya mudah dicek.</li>
+<li>Gunakan <b>Download</b> untuk mengunduh (Excel/PDF), <b>Edit document</b> untuk koreksi manual, atau <b>Revision history</b> untuk melihat versi sebelumnya.</li></ol>
+<div class="td-tip"><b>Ada peringatan "variable(s) have no CRM data"?</b> Artinya field itu masih kosong di CRM (misalnya alamat company). Lengkapi datanya di CRM, lalu pilih <b>⋮ › Regenerate from template</b>. Bisa juga diubah manual lewat Edit document.</div>`,
+  f:[['7-list.jpg','Dokumen baru muncul di Document list.'],['7-result.jpg','Dokumen jadi: data deal dan produk terisi, total dihitung otomatis.']] }
+];
+const TD_TABS = {
+  doc:{ l:'A. Dari menu Document', h:`<ol><li>Buka <b>Document › Document list</b>, klik <b>Create document</b>.</li>
+<li><b>Step 1 – Select Data:</b> isi Title, pilih jenis data (Company atau Deal), cari datanya lalu klik <b>Add</b>.</li>
+<li><b>Step 2 – Set Data Order:</b> cek data yang ikut masuk (Contacts, Companies, Deals, Products). Urutan di sini menentukan angka pada shortcode (<code>deals_1</code>, <code>products_1</code>, dst).</li>
+<li><b>Step 3 – Select Template:</b> pilih template yang sudah di-upload.</li><li>Klik <b>Create / Update</b>.</li></ol>`,
+    f:[['6a-data.jpg','Step 1 & 2: pilih Deal, data produk terkait ikut masuk otomatis.'],['6a-template.jpg','Step 3: pilih template, lalu Create / Update.']] },
+  deal:{ l:'B. Dari menu Deals', h:`<ol><li>Pastikan deal sudah berisi data yang dibutuhkan (company, contact, <b>Product</b> beserta qty dan harga).</li>
+<li>Buka deal yang ingin dibuatkan dokumennya.</li><li>Klik <b>More actions › Create document</b>.</li>
+<li>Halaman Create Document terbuka dengan deal tersebut sudah terpilih. Lanjutkan Step 2 dan Step 3 seperti cara A, lalu klik <b>Create / Update</b>.</li></ol>
+<div class="td-tip"><b>Lebih cepat:</b> cara ini cocok untuk sales yang sedang membuka deal dan langsung butuh quotation.</div>`,
+    f:[['6b-deal.jpg','Saat membuat deal, tambahkan Product di bagian bawah form.'],['6b-create.jpg','Di halaman deal: More actions › Create document.']] }
+};
+const TD_SC = {
+  companies:['name','crm_location_address','owner_name','owner_email','owner_phone','website','unique_company_id'],
+  deals:['name','unique_deal_id','size','currency','closed_date','start_date','expired_date','owner_name','owner_email','owner_phone'],
+  products:['name','description','unit_price','quantity','discount','product_code','crm_category_product'],
+  contacts:['first_name','last_name','email','telephone','job_title']
+};
+const TD_CH = [[0,'Template Excel + daftar shortcode'],[44,'Upload template'],[58,'Preview template, cek variabel'],[64,'Buat deal + tambah produk'],[84,'Deal › More actions › Create document'],[96,'Create document: pilih data & template'],[109,'Document list'],[118,'Hasil dokumen jadi']];
+const TD_VT = [0, 0, 118, null, 44, null, 109];
+const tdMM = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+const td = { cur:0, tab:'doc', done:[] };
+try { td.done = JSON.parse(localStorage.getItem('qdoc-done') || '[]').filter(n => n >= 0 && n < 7); } catch (e) {}
+const tdVT = () => td.cur === 5 ? (td.tab === 'deal' ? 64 : 96) : TD_VT[td.cur];
+const tdFig = f => f.map(([s, c]) => `<figure><button type="button" data-td-zoom="${TD_DIR}img/${s}" aria-label="Perbesar gambar"><img src="${TD_DIR}img/${s}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('');
+function tdView() {
+  return `<section class="section"><div class="wrap">
+    <div class="td-hero"><div>
+        <h1>Template Document: dokumen otomatis dari Qontak CRM</h1>
+        <p>Siapkan satu template Word atau Excel berisi shortcode, upload ke Qontak, lalu dokumen seperti Sales Quotation terisi sendiri dengan data company, deal, dan produk. Ikuti 7 langkah di bawah dan centang tiap langkah yang sudah selesai.</p>
+        <div class="td-flow"><span><b>1–4</b> Siapkan template</span><span><b>5</b> Upload</span><span><b>6</b> Create document</span><span><b>7</b> Save</span></div>
+        <button type="button" class="btn small" data-td-play="0">▶ Tonton video demo (2 menit)</button>
+        <div class="td-bar"><i id="td-pbar"></i></div><div class="td-prog" id="td-ptxt"></div></div>
+      <div class="td-shot"><img src="${TD_DIR}img/7-result.jpg" alt="Hasil dokumen Quotation di Qontak: nama deal, produk, harga, dan total sudah terisi otomatis"></div></div>
+    <nav class="td-steps" aria-label="Langkah" id="td-stepnav"></nav>
+    <div id="td-panel"></div>
+    <section class="td-vid" id="td-video"><h2>Video demo lengkap</h2>
+      <p>Rekaman alur dari menyusun template sampai dokumen jadi. Klik bab di samping untuk langsung lompat ke bagian tertentu.</p>
+      <div class="td-vgrid"><video id="td-vd" controls preload="metadata" playsinline src="${TD_DIR}video/recording.mp4"></video>
+        <div class="td-chap" id="td-chap">${TD_CH.map(([t, l]) => `<button type="button" data-td-play="${t}"><b>${tdMM(t)}</b>${esc(l)}</button>`).join('')}</div></div></section>
+    <p class="muted small" style="margin-top:16px">Screenshot diambil dari rekaman demo di akun Qontak CRM. Menu: <a href="https://crm.qontak.com/v3/crm/documents/templates/" target="_blank" rel="noopener">Document › Templates</a>.</p>
+    <dialog class="td-lb" id="td-lb"><button type="button" aria-label="Tutup" data-td-close>×</button><img id="td-lbimg" alt=""></dialog>
+  </div></section>`;
+}
+function tdNav() {
+  const nav = $('#td-stepnav'); if (!nav) return;
+  nav.innerHTML = TD_STEPS.map((s, i) => `<button type="button" data-td-step="${i}" class="${td.done.includes(i) ? 'done' : ''}" ${i === td.cur ? 'aria-current="step"' : ''}><span class="n">${td.done.includes(i) ? '✓' : i + 1}</span>${esc(s.t)}</button>`).join('');
+  const n = td.done.length; $('#td-pbar').style.width = (n / 7 * 100) + '%';
+  $('#td-ptxt').textContent = n === 7 ? 'Semua langkah selesai 🎉' : `${n} dari 7 langkah selesai`;
+  const c = nav.querySelector('[aria-current]'); if (c) nav.scrollLeft = c.offsetLeft - nav.clientWidth / 2 + c.clientWidth / 2;
+}
+function tdRender() {
+  const s = TD_STEPS[td.cur], vt = tdVT();
+  $('#td-panel').innerHTML = `<section class="td-panel"><div>
+    <div class="td-kick">Langkah ${td.cur + 1} dari 7 · ${esc(s.k)}</div><h2>${esc(s.t)}</h2>${s.body}
+    ${vt != null ? `<button type="button" class="btn ghost small" id="td-seek" data-td-play="${vt}">▶ Lihat di video (${tdMM(vt)})</button>` : ''}
+    <label class="td-done"><input type="checkbox" id="td-chk" ${td.done.includes(td.cur) ? 'checked' : ''}> Langkah ini sudah saya kerjakan</label>
+    <div class="td-nav2"><button type="button" class="btn ghost small" data-td-step="${td.cur - 1}" ${td.cur === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+      <button type="button" class="btn small" data-td-step="${td.cur + 1}" ${td.cur === 6 ? 'disabled' : ''}>Berikutnya →</button></div>
+    </div><div class="td-figs" id="td-figs">${tdFig(s.f)}</div></section>`;
+  if (td.cur === 1) tdBuilder();
+  if (td.cur === 5) tdTabs();
+  tdNav();
+}
+function tdTabs() {
+  $('#td-tabs').innerHTML = Object.entries(TD_TABS).map(([k, v]) => `<button type="button" class="chip" role="tab" data-td-tab="${k}" aria-pressed="${k === td.tab}" aria-selected="${k === td.tab}">${esc(v.l)}</button>`).join('');
+  $('#td-tabbody').innerHTML = TD_TABS[td.tab].h; $('#td-figs').innerHTML = tdFig(TD_TABS[td.tab].f);
+  const sk = $('#td-seek'); if (sk) { sk.dataset.tdPlay = tdVT(); sk.textContent = `▶ Lihat di video (${tdMM(tdVT())})`; }
+}
+function tdBuilder() {
+  $('#td-bo').innerHTML = Object.keys(TD_SC).map(o => `<option>${o}</option>`).join('');
+  const out = () => { $('#td-bout').textContent = `{{${$('#td-bo').value}_${Math.max(1, parseInt($('#td-bn').value) || 1)}_${$('#td-bf').value}}}`; };
+  const fill = () => { $('#td-bf').innerHTML = TD_SC[$('#td-bo').value].map(f => `<option>${f}</option>`).join(''); out(); };
+  $('#td-bo').onchange = fill; $('#td-bf').onchange = out; $('#td-bn').oninput = out; fill();
+  $('#td-bcopy').onclick = async () => { const b = $('#td-bcopy'); try { await navigator.clipboard.writeText($('#td-bout').textContent); b.textContent = 'Tersalin ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#td-bout')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Tekan Ctrl+C'; } setTimeout(() => { if ($('#td-bcopy')) $('#td-bcopy').textContent = 'Salin'; }, 1500); };
+}
+function tdPlay(t) { const v = $('#td-vd'); if (!v) return; const seek = () => { v.currentTime = t; }; if (v.readyState >= 1) seek(); else { v.addEventListener('loadedmetadata', seek, { once:true }); v.load(); } $('#td-video').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' }); v.play().catch(() => {}); }
+function tdGo(i) {
+  td.cur = Math.max(0, Math.min(6, i)); tdRender();
+  const pn = $('#td-stepnav'); if (pn && pn.getBoundingClientRect().top < 0) pn.scrollIntoView({ block:'start' });
+}
+function tdMount() {
+  if (!$('#td-panel')) return;
+  tdRender();
+  const v = $('#td-vd');
+  v.addEventListener('timeupdate', () => { const t = v.currentTime; let k = 0; TD_CH.forEach(([s], i) => { if (t >= s) k = i; }); $$('#td-chap button').forEach((b, i) => b.classList.toggle('on', i === k)); });
+  $('#td-lb').addEventListener('click', e => { if (e.target.id === 'td-lb') e.currentTarget.close(); });
+}
+document.addEventListener('click', e => {
+  if (!$('#td-panel')) return;
+  const b = e.target.closest('[data-td-step],[data-td-tab],[data-td-zoom],[data-td-close],[data-td-play]'); if (!b || b.disabled) return;
+  if (b.dataset.tdStep != null) tdGo(+b.dataset.tdStep);
+  else if (b.dataset.tdTab) { td.tab = b.dataset.tdTab; tdTabs(); }
+  else if (b.dataset.tdZoom) { $('#td-lbimg').src = b.dataset.tdZoom; $('#td-lbimg').alt = b.querySelector('img').alt; $('#td-lb').showModal(); }
+  else if (b.dataset.tdClose != null) $('#td-lb').close();
+  else if (b.dataset.tdPlay != null) tdPlay(+b.dataset.tdPlay);
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'td-chk') return;
+  td.done = td.done.filter(x => x !== td.cur); if (e.target.checked) td.done.push(td.cur);
+  try { localStorage.setItem('qdoc-done', JSON.stringify(td.done)); } catch (x) {}
+  tdNav();
+});
+document.addEventListener('keydown', e => {
+  if (!$('#td-panel') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || ($('#td-lb') && $('#td-lb').open) || ($('#gs') && !$('#gs').hidden)) return;
+  if (e.key === 'ArrowRight') tdGo(td.cur + 1); else if (e.key === 'ArrowLeft') tdGo(td.cur - 1);
+});
+
 /* ---------- Router ---------- */
-const TITLES = { shop:'Shop', how:'How to order', cart:'Your cart', checkout:'Checkout', order:'Your order', support:'Support', coex:'Case WA Coex', tutorial:'Tutorial', flow:'WA API Flow Setting', contact:'Contact', webchat:'Web Chat', map:'Map Integration' };
+const TITLES = { shop:'Shop', how:'How to order', cart:'Your cart', checkout:'Checkout', order:'Your order', support:'Support', coex:'Case WA Coex', tutorial:'Tutorial', flow:'WA API Flow Setting', contact:'Contact', webchat:'Web Chat', map:'Map Integration', 'template-document':'Template Document' };
 function render(fresh) {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [a, b] = parts;
@@ -2848,6 +3077,7 @@ function render(fresh) {
     case 'order': html = orderView(b || ''); title = TITLES.order + ' | Activation Qontak'; break;
     case 'support': html = supportView(); title = TITLES.support + ' | Activation Qontak'; break;
     case 'coex': html = window.COEX ? COEX.view(b) : notFoundView(); title = TITLES.coex + ' | Activation Qontak'; break;
+    case 'template-document': html = tdView(); title = TITLES['template-document'] + ' | Activation Qontak'; break;
     case 'map': html = imView(); title = TITLES.map + ' | Activation Qontak'; break;
     case 'proposal': html = proposalShell(); break;
     case 'webchat': html = webchatView(); title = TITLES.webchat + ' | Activation Qontak'; break;
@@ -2871,6 +3101,7 @@ function render(fresh) {
   if (a === 'help') mountHelp();
   if (a === 'webchat') wcMount();
   if (a === 'map') imMount();
+  if (a === 'template-document') tdMount();
   if (a === 'proposal') mountProposal(b || '');
   document.body.dataset.route = a || 'home';
   if (gsAfter) { const f = gsAfter; gsAfter = null; setTimeout(f, 80); }
