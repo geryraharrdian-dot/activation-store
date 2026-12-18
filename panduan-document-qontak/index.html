@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Document Qontak CRM</title>
+<meta name="claude:search" content="Panduan interaktif 7 langkah membuat dokumen otomatis (misalnya Sales Quotation) di Qontak CRM: menyusun template .docx/.xlsx dengan shortcode, upload template, lalu generate dokumen dari menu Document atau dari Deals. Berisi stepper dengan screenshot, video demo dengan bab yang bisa diklik, pembuat shortcode yang bisa disalin, dan checklist progres. Mirip SOP atau tutorial onboarding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1020);--soft:light-dark(#f2f3ff,#191b33);--ink:light-dark(#14152b,#eceefe);--mute:light-dark(#5a5d7a,#a4a8c9);
+--pri:light-dark(#4b50e6,#8a8fff);--deep:#2b2fa8;--acc:#ff8a1f;--line:light-dark(#dfe1f5,#2c2f52);--ok:light-dark(#1d8a4e,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0}
+code,.code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:40px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero p{color:#d6d8ff;max-width:56ch;margin:14px 0 22px}
+.hero .shot{border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 40px #0005;border:1px solid #ffffff22;border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.flow span{background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;font-size:14px}
+.flow b{color:var(--acc)}
+.bar{height:8px;background:#ffffff26;border-radius:9px;overflow:hidden;margin:0 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.prog{font-size:14px;color:#d6d8ff;margin-bottom:34px}
+
+/* step nav */
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.steps button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500}
+nav.steps button .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;color:var(--pri)}
+nav.steps button[aria-current=step]{background:var(--pri);border-color:var(--pri);color:#fff}
+nav.steps button[aria-current=step] .n{background:#fff;color:var(--deep)}
+nav.steps button.done .n{background:var(--ok);color:#fff}
+
+/* panel */
+main{padding:34px 0 60px}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:36px}
+.kick{color:var(--pri);font-weight:600;font-size:15px}
+.panel h2{font-size:clamp(28px,3.6vw,40px);margin:6px 0 14px}
+.panel ol,.panel ul{padding-left:22px;margin:10px 0}
+.panel li{margin:6px 0}
+.tip{background:var(--soft);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;margin:16px 0;font-size:15px}
+.tip b{color:var(--acc)}
+.figs{display:grid;gap:16px}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+figure button{border:0;padding:0;background:none;display:block;width:100%}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mute)}
+.done-row{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-weight:500}
+.done-row input{width:22px;height:22px;accent-color:var(--ok)}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn[disabled]{opacity:.4;cursor:default}
+.tabs{display:flex;gap:6px;margin:14px 0 6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a{color:var(--pri)}
+
+/* builder */
+.builder{background:var(--soft);border-radius:12px;padding:16px;margin:16px 0}
+.builder h3{font-size:18px;margin-bottom:10px}
+.brow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.builder label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.builder select,.builder input{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.out{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.out .code{flex:1;background:var(--bg);border:1px dashed var(--acc);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.out .btn{background:var(--acc);border-color:var(--acc);color:#1b1200}
+
+/* example grid */
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.mini td,.mini th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.mini th{background:var(--soft)}
+.mini code{color:var(--pri)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#0009}
+dialog img{max-height:90vh;border-radius:10px}
+dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px}
+
+.vid{background:var(--soft);padding:44px 0}
+.vid h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.vid p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.vid video{width:100%;border-radius:12px;background:#000;display:block;border:1px solid var(--line)}
+.chap{display:grid;gap:6px}
+.chap button{display:flex;gap:12px;align-items:center;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chap button b{font-family:"JetBrains Mono",monospace;color:var(--pri);font-size:14px;flex:none}
+.chap button.on{border-color:var(--pri);box-shadow:inset 4px 0 0 var(--pri)}
+.watch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--acc);color:#1b1200;font-weight:700;text-decoration:none;border:0;margin-bottom:30px}
+.seek{margin-top:4px}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#d6d8ff;padding:26px 0;font-size:14px}
+@media(max-width:860px){.hero .wrap,.panel{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Buat dokumen otomatis dari CRM Qontak</h1>
+      <p>Siapkan satu template Word atau Excel berisi shortcode, upload ke Qontak, lalu dokumen seperti Sales Quotation terisi sendiri dengan data company, deal, dan produk. Ikuti 7 langkah di bawah dan centang tiap langkah yang sudah selesai.</p>
+      <div class="flow">
+        <span><b>1–4</b> Siapkan template</span>
+        <span><b>5</b> Upload</span>
+        <span><b>6</b> Create document</span>
+        <span><b>7</b> Save</span>
+      </div>
+      <button class="watch" id="watch">▶ Tonton video demo (2 menit)</button>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="prog" id="ptxt">0 dari 7 langkah selesai</div>
+    </div>
+    <div class="shot"><img src="img/7-result.jpg" alt="Hasil dokumen Quotation di Qontak: nama deal, produk, harga, dan total sudah terisi otomatis"></div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Langkah"><div class="wrap" id="stepnav"></div></nav>
+
+<main><div class="wrap" id="panel"></div></main>
+
+<section class="vid" id="video"><div class="wrap">
+<h2>Video demo lengkap</h2>
+<p>Rekaman alur dari menyusun template sampai dokumen jadi. Klik bab di samping untuk langsung lompat ke bagian tertentu.</p>
+<div class="vgrid"><video id="vd" controls preload="metadata" playsinline src="video/recording.mp4"></video><div class="chap" id="chap"></div></div>
+</div></section>
+
+<footer><div class="wrap">Screenshot diambil dari rekaman demo di akun Qontak CRM. Menu: <a style="color:#fff" href="https://crm.qontak.com/v3/crm/documents/templates/">Document › Templates</a>.</div></footer>
+
+<dialog id="lb"><button aria-label="Tutup" id="lbx">×</button><img id="lbimg" alt=""></dialog>
+
+<script>
+{
+const S=[
+{t:"Buat template dokumen",k:"Siapkan template",body:`
+<p>Buat file <b>.docx</b> (Word) atau <b>.xlsx</b> (Excel) yang bentuknya sudah sesuai dokumen akhir yang ingin dihasilkan. Contoh: Sales Quotation yang memuat nama company, deal, dan daftar produk.</p>
+<ol>
+<li>Tentukan dulu tujuan dokumennya (Quotation, Invoice, Surat Penawaran, dll).</li>
+<li>Susun layout-nya: logo, judul, data klien, data deal, tabel produk, total.</li>
+<li>Kosongkan bagian yang nantinya diisi otomatis dari CRM. Bagian ini akan diisi shortcode di langkah 2.</li>
+</ol>
+<div class="tip"><b>Tips:</b> mulai dari dokumen yang sudah biasa dipakai tim sales, lalu ganti data manualnya dengan shortcode. Jadi tampilannya tetap familiar.</div>`,
+f:[["1-template.jpg","Contoh template Quotation di Excel: kolom kuning nanti diisi data dari CRM."]]},
+
+{t:"Pasang shortcode di template",k:"Siapkan template",body:`
+<p><b>Shortcode</b> adalah penanda <code>{{...}}</code> yang nanti diganti dengan isi field di dashboard Qontak. Daftar lengkapnya ada di menu <b>Document › Shortcode</b>.</p>
+<p>Formatnya: <code>{{objek_urutan_field}}</code></p>
+<table class="mini"><tr><th>Bagian</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td>objek</td><td>Modul di CRM</td><td><code>companies</code>, <code>deals</code>, <code>products</code>, <code>contacts</code></td></tr>
+<tr><td>urutan</td><td>Data ke-berapa (sesuai urutan di "Set Data Order")</td><td><code>1</code>, <code>2</code>, <code>3</code></td></tr>
+<tr><td>field</td><td>ID field di Qontak</td><td><code>name</code>, <code>unit_price</code>, <code>quantity</code></td></tr></table>
+<div class="builder" id="builder"><h3>Coba buat shortcode</h3>
+<div class="brow">
+<label>Objek<select id="bo"></select></label>
+<label>Urutan data<input id="bn" type="number" min="1" value="1"></label>
+<label>Field<select id="bf"></select></label>
+</div>
+<div class="out"><span class="code" id="bout"></span><button class="btn" id="bcopy">Salin</button></div>
+</div>
+<div class="tip"><b>Produk lebih dari satu?</b> Pakai <code>products_1_…</code> di baris pertama tabel, <code>products_2_…</code> di baris kedua, dan seterusnya. Field custom juga ada di daftar Shortcode (kolom Custom bertanda ✓).</div>`,
+f:[["2-shortcode.jpg","Kiri: daftar shortcode di Qontak. Kanan: shortcode {{deals_1_name}} ditempel di sel Deal pada template."]]},
+
+{t:"Tambahkan formula (khusus .xlsx)",k:"Siapkan template",body:`
+<p>Kalau template berformat <b>.xlsx</b>, kamu bisa memakai rumus Excel biasa. Rumus ini tetap jalan setelah shortcode diganti dengan data CRM.</p>
+<table class="mini"><tr><th>Kolom</th><th>Isi sel</th></tr>
+<tr><td>Satuan</td><td><code>{{products_1_unit_price}}</code></td></tr>
+<tr><td>Qty</td><td><code>{{products_1_quantity}}</code></td></tr>
+<tr><td>Total</td><td><code>=E22*G22</code> (Qty × Harga Satuan)</td></tr>
+<tr><td>Grand total</td><td><code>=SUM(I22:I31)</code></td></tr></table>
+<div class="tip"><b>Perhatikan:</b> pastikan sel yang dipakai rumus berformat angka (Number), supaya hasil perkaliannya tidak error.</div>`,
+f:[["7-result.jpg","Hasil akhir: Qty 2 × Harga Satuan 8.100.000 langsung dihitung menjadi Total 16.200.000."]]},
+
+{t:"Simpan template",k:"Siapkan template",body:`
+<p>Setelah semua shortcode dan formula terpasang, simpan file dengan format yang didukung Qontak:</p>
+<ul><li><b>.docx</b> untuk dokumen teks seperti surat atau penawaran.</li><li><b>.xlsx</b> untuk dokumen tabel atau berhitung seperti quotation dan invoice.</li></ul>
+<div class="tip"><b>Cek sebelum upload:</b> tiap shortcode harus utuh dengan dua kurung kurawal di depan dan belakang, tanpa spasi, dan ejaannya sama persis dengan daftar Shortcode.</div>`,
+f:[["1-template.jpg","Template siap disimpan, semua bagian dinamis sudah berisi shortcode."]]},
+
+{t:"Upload template ke Qontak",k:"Upload",body:`
+<ol>
+<li>Buka menu <b>Document › Templates</b> (<a href="https://crm.qontak.com/v3/crm/documents/templates/">crm.qontak.com/v3/crm/documents/templates</a>).</li>
+<li>Klik <b>Upload template</b>.</li>
+<li>Isi <b>Template name</b>, misalnya "Quotation 2026".</li>
+<li>Klik <b>Choose file</b>, pilih file .docx / .xlsx, lalu klik <b>Upload</b>.</li>
+<li>Muncul notifikasi "Template was successfully uploaded". Buka <b>Actions › Preview</b> untuk cek.</li>
+</ol>
+<div class="tip"><b>Cek di Preview:</b> panel "Variables in template" menampilkan semua shortcode. Pastikan statusnya <b style="color:var(--ok)">Recognised</b>. Kalau tidak dikenali, perbaiki ejaannya di file lalu upload ulang.</div>`,
+f:[["5-upload.jpg","Form Upload template: isi nama dan pilih file."],["5-list.jpg","Template masuk ke Template list. Buka Actions › Preview."],["5-preview.jpg","Preview: semua shortcode berstatus Recognised."]]},
+
+{t:"Create document",k:"Create document",body:`
+<p>Ada dua cara membuat dokumen. Pilih yang paling cocok dengan alur kerjamu:</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="tabbody"></div>`,f:[]},
+
+{t:"Save dokumen",k:"Save",body:`
+<ol>
+<li>Setelah klik <b>Create / Update</b>, dokumen tersimpan di <b>Document › Document list</b>.</li>
+<li>Buka dokumen untuk melihat hasilnya. Nilai dari CRM ditandai (highlight) supaya mudah dicek.</li>
+<li>Gunakan <b>Download</b> untuk mengunduh (Excel/PDF), <b>Edit document</b> untuk koreksi manual, atau <b>Revision history</b> untuk melihat versi sebelumnya.</li>
+</ol>
+<div class="tip"><b>Ada peringatan "variable(s) have no CRM data"?</b> Artinya field itu masih kosong di CRM (misalnya alamat company). Lengkapi datanya di CRM, lalu pilih <b>⋮ › Regenerate from template</b>. Bisa juga diubah manual lewat Edit document.</div>`,
+f:[["7-list.jpg","Dokumen baru muncul di Document list."],["7-result.jpg","Dokumen jadi: data deal dan produk terisi, total dihitung otomatis."]]}
+];
+
+const T={
+doc:{l:"A. Dari menu Document",h:`
+<ol>
+<li>Buka <b>Document › Document list</b>, klik <b>Create document</b>.</li>
+<li><b>Step 1 – Select Data:</b> isi Title, pilih jenis data (Company atau Deal), cari datanya lalu klik <b>Add</b>.</li>
+<li><b>Step 2 – Set Data Order:</b> cek data yang ikut masuk (Contacts, Companies, Deals, Products). Urutan di sini menentukan angka pada shortcode (<code>deals_1</code>, <code>products_1</code>, dst).</li>
+<li><b>Step 3 – Select Template:</b> pilih template yang sudah di-upload.</li>
+<li>Klik <b>Create / Update</b>.</li>
+</ol>`,f:[["6a-data.jpg","Step 1 & 2: pilih Deal, data produk terkait ikut masuk otomatis."],["6a-template.jpg","Step 3: pilih template, lalu Create / Update."]]},
+deal:{l:"B. Dari menu Deals",h:`
+<ol>
+<li>Pastikan deal sudah berisi data yang dibutuhkan (company, contact, <b>Product</b> beserta qty dan harga).</li>
+<li>Buka deal yang ingin dibuatkan dokumennya.</li>
+<li>Klik <b>More actions › Create document</b>.</li>
+<li>Halaman Create Document terbuka dengan deal tersebut sudah terpilih. Lanjutkan Step 2 dan Step 3 seperti cara A, lalu klik <b>Create / Update</b>.</li>
+</ol>
+<div class="tip"><b>Lebih cepat:</b> cara ini cocok untuk sales yang sedang membuka deal dan langsung butuh quotation.</div>`,f:[["6b-deal.jpg","Saat membuat deal, tambahkan Product di bagian bawah form."],["6b-create.jpg","Di halaman deal: More actions › Create document."]]}
+};
+
+const SC={
+companies:["name","crm_location_address","owner_name","owner_email","owner_phone","website","unique_company_id"],
+deals:["name","unique_deal_id","size","currency","closed_date","start_date","expired_date","owner_name","owner_email","owner_phone"],
+products:["name","description","unit_price","quantity","discount","product_code","crm_category_product"],
+contacts:["first_name","last_name","email","telephone","job_title"]
+};
+
+const $=i=>document.getElementById(i);
+const CH=[[0,"Template Excel + daftar shortcode"],[44,"Upload template"],[58,"Preview template, cek variabel"],[64,"Buat deal + tambah produk"],[84,"Deal › More actions › Create document"],[96,"Create document: pilih data & template"],[109,"Document list"],[118,"Hasil dokumen jadi"]];
+const VT=[0,0,118,null,44,null,109];
+const mm=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const vt=()=>cur===5?(tab==="deal"?64:96):VT[cur];
+let cur=0,tab="doc",done=[];
+try{done=JSON.parse(localStorage.getItem("qdoc-done")||"[]")}catch(e){}
+
+const fig=f=>f.map(([s,c])=>`<figure><button data-z="img/${s}" aria-label="Perbesar gambar"><img src="img/${s}" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join("");
+
+function nav(){
+  $("stepnav").innerHTML=S.map((s,i)=>`<button data-s="${i}" class="${done.includes(i)?"done":""}" ${i===cur?'aria-current="step"':""}><span class="n">${done.includes(i)?"✓":i+1}</span>${s.t}</button>`).join("");
+  const n=done.length;$("pbar").style.width=(n/7*100)+"%";$("ptxt").textContent=n===7?"Semua langkah selesai 🎉":`${n} dari 7 langkah selesai`;
+  $("stepnav").querySelector("[aria-current]")?.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function render(){
+  const s=S[cur];
+  $("panel").innerHTML=`<section class="panel"><div>
+<div class="kick">Langkah ${cur+1} dari 7 · ${s.k}</div><h2>${s.t}</h2>${s.body}${vt()!=null?`<button class="btn ghost seek" id="seek">▶ Lihat di video (${mm(vt())})</button>`:""}
+<label class="done-row"><input type="checkbox" id="chk" ${done.includes(cur)?"checked":""}> Langkah ini sudah saya kerjakan</label>
+<div class="nav2"><button class="btn ghost" id="prev" ${cur===0?"disabled":""}>← Sebelumnya</button><button class="btn" id="next" ${cur===6?"disabled":""}>Berikutnya →</button></div>
+</div><div class="figs" id="figs">${fig(s.f)}</div></section>`;
+  if(cur===1)builder();
+  if(cur===5)tabs();
+  nav();
+}
+
+function tabs(){
+  $("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${v.l}</button>`).join("");
+  $("tabbody").innerHTML=T[tab].h;if($("seek"))$("seek").textContent=`▶ Lihat di video (${mm(vt())})`;$("figs").innerHTML=fig(T[tab].f);
+}
+
+function builder(){
+  $("bo").innerHTML=Object.keys(SC).map(o=>`<option>${o}</option>`).join("");
+  const fill=()=>{$("bf").innerHTML=SC[$("bo").value].map(f=>`<option>${f}</option>`).join("");out()};
+  const out=()=>{$("bout").textContent=`{{${$("bo").value}_${Math.max(1,parseInt($("bn").value)||1)}_${$("bf").value}}}`};
+  $("bo").onchange=fill;$("bf").onchange=out;$("bn").oninput=out;fill();
+  $("bcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("bout").textContent);$("bcopy").textContent="Tersalin ✓"}catch(e){$("bcopy").textContent="Salin manual"}setTimeout(()=>$("bcopy").textContent="Salin",1500)};
+}
+
+function play(t){const v=$("vd");v.currentTime=t;$("video").scrollIntoView({behavior:"smooth"});v.play().catch(()=>{})}
+function go(i){cur=Math.max(0,Math.min(6,i));history.replaceState(null,"","#langkah-"+(cur+1));render();
+  if(window.scrollY>$("panel").offsetTop)window.scrollTo({top:$("panel").offsetTop-70,behavior:"smooth"})}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s)go(+b.dataset.s);
+  else if(b.id==="prev")go(cur-1);
+  else if(b.id==="next")go(cur+1);
+  else if(b.dataset.t){tab=b.dataset.t;tabs()}
+  else if(b.dataset.z){$("lbimg").src=b.dataset.z;$("lbimg").alt=b.querySelector("img").alt;$("lb").showModal()}
+  else if(b.id==="lbx")$("lb").close();
+  else if(b.id==="watch")play(0);
+  else if(b.id==="seek")play(vt());
+  else if(b.dataset.c)play(+b.dataset.c);
+});
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb")$("lb").close()});
+document.addEventListener("change",e=>{
+  if(e.target.id!=="chk")return;
+  done=done.filter(x=>x!==cur);if(e.target.checked)done.push(cur);
+  try{localStorage.setItem("qdoc-done",JSON.stringify(done))}catch(x){}
+  nav();
+});
+document.addEventListener("keydown",e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$("lb").open)return;
+  if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);
+});
+const fromHash=()=>{const m=location.hash.match(/^#langkah-([1-7])$/);if(m||!location.hash){cur=m?m[1]-1:0;render()}};
+$("chap").innerHTML=CH.map(([t,l])=>`<button data-c="${t}"><b>${mm(t)}</b>${l}</button>`).join("");
+$("vd").addEventListener("timeupdate",()=>{const t=$("vd").currentTime;let k=0;CH.forEach(([s],i)=>{if(t>=s)k=i});document.querySelectorAll("#chap button").forEach((b,i)=>b.classList.toggle("on",i===k))});
+addEventListener("hashchange",fromHash);fromHash();
+}
+</script>
+</body>
+</html>
